@@ -31,8 +31,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v3
-      - run: npm ci
-      - run: npm run build-storybook
+      - name: Use Node.js 26.13.1
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26.13.1
+      - run: npm install --global pnpm@12.17.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build-storybook
       - name: Setup Pages
         uses: actions/configure-pages@v3
       - name: Upload artifact

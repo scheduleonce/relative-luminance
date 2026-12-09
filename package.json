@@ -1,6 +1,7 @@
 {
   "name": "@oncehub/relative-luminance",
   "version": "2.1.6",
+  "packageManager": "pnpm@12.17.0",
   "description": "Relative luminance formula",
   "main": "lib/index.js",
   "directories": {
@@ -10,7 +11,7 @@
   "scripts": {
     "test:prettier": "prettier --list-different \"**/*.js\"",
     "fix:prettier": "prettier --write \"**/*.js\"",
-    "test": "npm run test:prettier && node --test test",
+    "test": "pnpm run test:prettier && node --test test/index.js",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
